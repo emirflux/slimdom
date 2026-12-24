@@ -1,0 +1,29 @@
+[package]
+name = "dom-diet"
+version = "0.3.0"
+edition = "2021"
+description = "Ultra-fast HTML to agent-ready commerce & action map compressor. Turn 40K-token pages into ~400 tokens with zero browser overhead."
+license = "MIT"
+repository = "https://github.com/emirflux/dom-diet"
+keywords = ["llm", "mcp", "html", "scraping", "tokens"]
+categories = ["command-line-utilities", "web-programming"]
+
+[[bin]]
+name = "dom-diet"
+path = "src/main.rs"
+
+[dependencies]
+clap = { version = "4", features = ["derive"] }
+regex = "1"
+scraper = "0.22"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ureq = { version = "2", default-features = false, features = ["tls", "gzip"] }
+url = "2"
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
