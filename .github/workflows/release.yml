@@ -19,14 +19,6 @@ jobs:
             os: ubuntu-latest
             ext: tar.gz
             archive_name: slimdom-linux-x86_64
-          - target: aarch64-apple-darwin
-            os: macos-latest
-            ext: tar.gz
-            archive_name: slimdom-macos-arm64
-          - target: x86_64-apple-darwin
-            os: macos-latest
-            ext: tar.gz
-            archive_name: slimdom-macos-x86_64
           - target: x86_64-pc-windows-msvc
             os: windows-latest
             ext: zip

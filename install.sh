@@ -15,11 +15,9 @@ case "$OS" in
     esac
     ;;
   Darwin)
-    case "$ARCH" in
-      arm64|aarch64) ASSET="slimdom-macos-arm64.tar.gz" ;;
-      x86_64|amd64) ASSET="slimdom-macos-x86_64.tar.gz" ;;
-      *) echo "Unsupported macOS architecture: $ARCH"; exit 1 ;;
-    esac
+    echo "Prebuilt macOS binaries are not yet published. Install from source via Rust:"
+    echo "  cargo install --git https://github.com/${REPO}"
+    exit 1
     ;;
   *)
     echo "Unsupported OS: $OS (Windows users: use Scoop or GitHub Releases)"
