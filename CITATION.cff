@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "slimdom: 3.20 MB Rust CLI & stdio MCP Server for HTML-to-Agent Compression"
+message: "If you use slimdom benchmarks or extraction in articles, tools, or research, please cite it as below."
+type: software
+authors:
+  - family-names: "OrnitoRank"
+    alias: "emirflux"
+    website: "https://ornitorank.me"
+repository-code: "https://github.com/emirflux/slimdom"
+url: "https://github.com/emirflux/slimdom"
+license: MIT
+version: "0.3.1"
+date-released: "2026-12-25"
+keywords:
+  - rust
+  - html-parser
+  - cli
+  - mcp-server
+  - token-compression
+  - ai-agents
+  - ecommerce
