@@ -50,10 +50,18 @@ Measured on `x86_64-pc-windows-gnu`, release build (`opt-level = "z"`, `lto = tr
 ## Install & Quick Start
 
 ```bash
-git clone https://github.com/emirflux/slimdom.git
-cd slimdom
-cargo test
-cargo build --release
+# macOS / Linux (one-line prebuilt binary)
+curl -fsSL https://raw.githubusercontent.com/emirflux/slimdom/main/install.sh | sh
+
+# Homebrew (macOS / Linux)
+brew install emirflux/tap/slimdom
+
+# Scoop (Windows)
+scoop bucket add emirflux https://github.com/emirflux/scoop-bucket
+scoop install slimdom
+
+# Or build from source (Rust)
+cargo install --git https://github.com/emirflux/slimdom
 ```
 
 ```bash

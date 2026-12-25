@@ -1,6 +1,6 @@
 [package]
 name = "slimdom"
-version = "0.3.1"
+version = "0.3.2"
 edition = "2021"
 description = "Ultra-fast 3.2 MB Rust CLI & MCP server that compresses bloated HTML by 90-97% into agent-ready commerce data & clickable action maps."
 license = "MIT"

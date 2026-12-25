@@ -151,7 +151,7 @@ fn mcp_initialize_list_and_call() {
     let init = mcp::handle_message(r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}"#)
         .expect("init response");
     assert_eq!(init["result"]["serverInfo"]["name"], "slimdom");
-    assert_eq!(init["result"]["serverInfo"]["version"], "0.3.1");
+    assert_eq!(init["result"]["serverInfo"]["version"], "0.3.2");
 
     let list = mcp::handle_message(r#"{"jsonrpc":"2.0","id":2,"method":"tools/list"}"#)
         .expect("list response");
