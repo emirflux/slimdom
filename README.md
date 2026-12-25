@@ -1,115 +1,110 @@
-# dom-diet
+<div align="center">
 
-**Turn bloated e-commerce & SaaS HTML into ultra-compact commerce data and clickable action maps for AI agents.**  
-Single Rust binary · **3.20 MB** · **~0.83–1.23 ms/page** (local warm) · **89.5%–97.2% token reduction** · Zero headless browser · Built-in stdio MCP server.
+<p><strong>English</strong> · <a href="README.zh-CN.md">简体中文</a> · <a href="https://ornitorank.me?utm_source=github&utm_medium=slimdom">OrnitoRank</a></p>
+
+# slimdom
+
+**Single 3.20 MB Rust CLI & MCP server that compresses bloated HTML by 90%–97% into agent-ready commerce data & clickable action maps.**
+
+Zero headless browser · **0.83–1.23 ms/page** (local warm) · Built-in TLS + HTML5 parser + URL resolver + stdio MCP server.
+
+[![CI](https://github.com/emirflux/slimdom/actions/workflows/ci.yml/badge.svg)](https://github.com/emirflux/slimdom/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-6d38f5.svg)](LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-3.20%20MB%20binary-orange?logo=rust&logoColor=white)](Cargo.toml)
+[![MCP Server](https://img.shields.io/badge/MCP-2%20Tools%20(stdio)-10B981.svg)](server.json)
+[![Token Savings](https://img.shields.io/badge/Token%20Savings-89.5%25--97.2%25-059669.svg)](#measured-benchmarks)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/slimdom-benchmark-dark.svg">
+  <img src="assets/slimdom-benchmark-light.svg" width="880" alt="slimdom HTML Token Reduction Benchmarks">
+</picture>
+
+</div>
 
 ---
 
-## Real Measured Benchmarks (v0.3.0)
+## Why `slimdom`?
 
-Measured on Windows (`x86_64-pc-windows-gnu`, release build `opt-level = "z"`, `lto = true`, `strip = true`):
+- **Article extractors** (`Readability`, `webxtract`) strip out buttons, forms, prices, and catalog grids.
+- **Headless browsers** (`Playwright`, `Chromium`) burn hundreds of MB of RAM and take seconds per page.
+- **`slimdom`** runs in **~1 ms** with zero browser and emits two things AI agents actually need:
+  1. **Commerce data (`[PRODUCT]` & `[CATALOG]`):** Name, brand, SKU, price, old price, currency, normalized `InStock`/`OutOfStock`, rating, breadcrumbs, variants, and deduplicated multi-product cards.
+  2. **Indexed action map (`[ACTIONS]`):** Clickable references (`[b1..]`, `[i1..]`, `[a1..]`) prioritizing `<main>` / `<article>` controls, skipping hidden nodes & mega-menu noise, and resolving relative URLs automatically.
 
-| Source | Type | Raw HTML | `dom-diet` Output | Tokens Saved | Latency |
+---
+
+## Measured Benchmarks
+
+Measured on `x86_64-pc-windows-gnu`, release build (`opt-level = "z"`, `lto = true`, `strip = true`):
+
+| Source | Type | Raw HTML | `slimdom` Output | Tokens Saved | Latency |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| `fixtures\sample_ecommerce.html` | Product (50 warm runs) | `47,024 B (~11,694 tok)` | `1,372 B (~328 tok)` | **97.2%** | `1.23 ms` (`816 pages/s`) |
-| `fixtures\sample_catalog.html` | Catalog, 8 items (50 warm runs) | `24,334 B (~6,072 tok)` | `1,131 B (~278 tok)` | **95.4%** | `0.83 ms` (`1,200 pages/s`) |
+| `fixtures/sample_ecommerce.html` | Product (50 warm runs) | `47,024 B (~11,694 tok)` | `1,372 B (~328 tok)` | **97.2%** | `1.23 ms` (`816 pages/s`) |
+| `fixtures/sample_catalog.html` | Catalog, 8 items (50 warm runs) | `24,334 B (~6,072 tok)` | `1,131 B (~278 tok)` | **95.4%** | `0.83 ms` (`1,200 pages/s`) |
 | `https://books.toscrape.com/` | Live catalog (20 items) | `51,294 B (~12,819 tok)` | `4,150 B (~1,029 tok)` | **92.0%** | `10.23 ms` (cold parse) |
 | `https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html` | Live product | `9,279 B (~2,319 tok)` | `974 B (~243 tok)` | **89.5%** | `4.66 ms` (cold parse) |
 | `https://news.ycombinator.com/` | Live feed | `32,430 B (~8,107 tok)` | `1,802 B (~451 tok)` | **94.4%** | `8.30 ms` (cold parse) |
-
-- **Release binary:** **`3.20 MB`** (`3,356,672 B`, single `.exe` with built-in TLS + HTML5 parser + URL resolver + MCP server).
-- **Tests:** `6/6` integration tests passing (`0.04s`).
-
----
-
-## Why Not Just Use a Scraper or Article Extractor?
-
-- **Article extractors** (`Readability`, `webxtract`) strip out buttons, forms, prices, and catalog grids.
-- **Headless browsers** (`Playwright`, `Chromium`) eat hundreds of MB of RAM and take seconds per page.
-- **`dom-diet`** runs in ~1 ms without a browser and outputs two things AI agents actually need:
-  1. **Commerce data:** Single product (`[PRODUCT]` — name, brand, SKU, price, old price, currency, normalized `InStock`/`OutOfStock` in EN & TR, rating, breadcrumbs, variants) **and** multi-product catalog listings (`[CATALOG]` — JSON-LD `ItemList` + repeated product cards with full `a[title]` recovery and deduplication).
-  2. **Indexed action map (`[ACTIONS]`):** Compact clickable references (`[b1..]`, `[i1..]`, `[a1..]`), skips hidden elements, prioritizes `<main>` / `<article>` links over mega-menu `<nav>` / `<footer>`, and resolves relative links to absolute URLs automatically.
 
 ---
 
 ## Install & Quick Start
 
-Download the prebuilt Windows binary from [GitHub Releases](https://github.com/emirflux/dom-diet/releases/latest) (e.g. `dom-diet-v0.3.0-x86_64-pc-windows-gnu.zip`), or build from source:
-
-```powershell
-git clone https://github.com/emirflux/dom-diet.git
-cd dom-diet
+```bash
+git clone https://github.com/emirflux/slimdom.git
+cd slimdom
 cargo test
 cargo build --release
 ```
 
-### Usage
+```bash
+# Compress a live catalog page (relative URLs resolved automatically)
+slimdom parse https://books.toscrape.com/ --stats
 
-```powershell
-# Single product page (local fixture)
-dom-diet parse fixtures\sample_ecommerce.html --stats
+# Smallest prompt: extract only commerce data
+slimdom parse https://books.toscrape.com/ --only commerce
 
-# Catalog listing page (live URL — links resolved automatically)
-dom-diet parse https://books.toscrape.com/ --stats
+# Pipe HTML from stdin with base URL
+cat page.html | slimdom parse - --base-url https://example.com --stats
 
-# Fetch only commerce data (smallest possible prompt)
-dom-diet parse https://books.toscrape.com/ --only commerce
+# Structured JSON output
+slimdom parse fixtures/sample_catalog.html --format json
 
-# Supply base URL when parsing local HTML or stdin
-Get-Content page.html | dom-diet parse - --base-url https://example.com --stats
-
-# Include navigation/footer links (excluded by default)
-dom-diet parse fixtures\sample_ecommerce.html --include-nav
-
-# Output structured JSON
-dom-diet parse fixtures\sample_catalog.html --format json
-
-# Run benchmark (add --markdown for a README table row)
-dom-diet bench fixtures\sample_ecommerce.html --runs 50
-dom-diet bench fixtures\sample_catalog.html --runs 50 --markdown
-```
-
-### Example Live Output (`https://books.toscrape.com/`)
-
-```text
-TITLE: All products | Books to Scrape - Sandbox
-
-[CATALOG] (20 items)
-1. A Light in the Attic | £51.77 | InStock -> https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html
-2. Tipping the Velvet | £53.74 | InStock -> https://books.toscrape.com/catalogue/tipping-the-velvet_999/index.html
-...
-20. It's Only the Himalayas | £45.17 | InStock -> https://books.toscrape.com/catalogue/its-only-the-himalayas_981/index.html
-
-[ACTIONS]
-[b1] btn Add to basket
-[a1] link Books to Scrape -> https://books.toscrape.com/index.html
-...
-
-[STATS] raw=51294B (~12819 tok) -> diet=4150B (~1029 tok) | saved=92.0% | time=10.23ms
+# Reproducible local benchmark
+slimdom bench fixtures/sample_ecommerce.html --runs 50 --markdown
 ```
 
 ---
 
-## MCP Server Configuration
-
-Add to Claude Code, Cursor, Antigravity, or any stdio MCP client:
+## MCP Server Configuration (Claude Code, Cursor, Codex, Antigravity)
 
 ```json
 {
   "mcpServers": {
-    "dom-diet": {
-      "command": "dom-diet",
+    "slimdom": {
+      "command": "slimdom",
       "args": ["mcp"]
     }
   }
 }
 ```
 
-### Tools
+### Exposed MCP Tools (`2`)
 - `diet_html({ html, base_url?, format?: "compact" | "json", only?: "all" | "commerce" | "actions" | "content", include_nav?: false })`
 - `diet_url({ url, format?: "compact" | "json", only?: "all" | "commerce" | "actions" | "content", include_nav?: false })`
 
+*(Tool names `diet_html` / `diet_url` are preserved for full backward compatibility with `dom-diet` v0.3.0.)*
+
 ---
 
+## Part of the Agent-Readable Web Ecosystem
+
+- **[`emirflux/ornitorank`](https://github.com/emirflux/ornitorank)** — MIT GEO Fix Compiler, CI Gate & Citation Hijack Engine (10 MCP tools)
+- **[`emirflux/coding-agent-sdk-bench`](https://github.com/emirflux/coding-agent-sdk-bench)** — Live benchmark of 50 top API/SDK docs for Claude Code & Cursor
+- **[`emirflux/open-geo-benchmarks`](https://github.com/emirflux/open-geo-benchmarks)** — Reproducible GEO Engine benchmark + 10,344-domain index
+- **Web Platform:** [ornitorank.me](https://ornitorank.me?utm_source=github&utm_medium=slimdom_footer)
+
 ## License
-MIT — see [LICENSE](LICENSE).
+
+[MIT License](LICENSE) · Copyright © 2026 OrnitoRank.
+
+<!-- mcp-name: io.github.emirflux/slimdom -->

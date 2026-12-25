@@ -1,0 +1,12 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.emirflux/slimdom",
+  "title": "slimdom HTML-to-Agent Compressor",
+  "description": "Ultra-fast 3.2 MB Rust CLI & MCP server that compresses bloated HTML by 89.5-97.2% into agent-ready commerce data and clickable action maps.",
+  "repository": {
+    "url": "https://github.com/emirflux/slimdom",
+    "source": "github"
+  },
+  "websiteUrl": "https://ornitorank.me",
+  "version": "0.3.1"
+}

@@ -1,15 +1,16 @@
 [package]
-name = "dom-diet"
-version = "0.3.0"
+name = "slimdom"
+version = "0.3.1"
 edition = "2021"
-description = "Ultra-fast HTML to agent-ready commerce & action map compressor. Turn 40K-token pages into ~400 tokens with zero browser overhead."
+description = "Ultra-fast 3.2 MB Rust CLI & MCP server that compresses bloated HTML by 90-97% into agent-ready commerce data & clickable action maps."
 license = "MIT"
-repository = "https://github.com/emirflux/dom-diet"
+repository = "https://github.com/emirflux/slimdom"
+homepage = "https://ornitorank.me"
 keywords = ["llm", "mcp", "html", "scraping", "tokens"]
 categories = ["command-line-utilities", "web-programming"]
 
 [[bin]]
-name = "dom-diet"
+name = "slimdom"
 path = "src/main.rs"
 
 [dependencies]

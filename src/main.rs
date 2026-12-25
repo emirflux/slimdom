@@ -4,11 +4,11 @@ use std::process;
 use std::time::Instant;
 
 use clap::{Parser, Subcommand, ValueEnum};
-use dom_diet::{digest_html, format, mcp, DietOptions, SectionFilter};
+use slimdom::{digest_html, format, mcp, DietOptions, SectionFilter};
 
 #[derive(Parser)]
 #[command(
-    name = "dom-diet",
+    name = "slimdom",
     version,
     about = "Compress bloated HTML into ultra-compact commerce data & clickable action maps for AI agents."
 )]

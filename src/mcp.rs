@@ -27,7 +27,7 @@ pub fn handle_message(line: &str) -> Option<Value> {
                 "tools": {}
             },
             "serverInfo": {
-                "name": "dom-diet",
+                "name": "slimdom",
                 "version": env!("CARGO_PKG_VERSION")
             }
         }),
@@ -142,7 +142,7 @@ pub fn handle_message(line: &str) -> Option<Value> {
 pub fn fetch_url(url: &str) -> Result<String, String> {
     let agent = ureq::AgentBuilder::new()
         .timeout(std::time::Duration::from_secs(12))
-        .user_agent("dom-diet/0.3 (+https://github.com/emirflux/dom-diet)")
+        .user_agent("slimdom/0.3 (+https://github.com/emirflux/slimdom)")
         .build();
     let resp = agent
         .get(url)

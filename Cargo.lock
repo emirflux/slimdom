@@ -202,19 +202,6 @@ dependencies = [
 ]
 
 [[package]]
-name = "dom-diet"
-version = "0.3.0"
-dependencies = [
- "clap",
- "regex",
- "scraper",
- "serde",
- "serde_json",
- "ureq",
- "url",
-]
-
-[[package]]
 name = "dtoa"
 version = "1.0.11"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -851,6 +838,19 @@ name = "siphasher"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "54b968a05db2b6e4775083dace666558c5ebb5fce602385006c48dfe8d68454e"
+
+[[package]]
+name = "slimdom"
+version = "0.3.1"
+dependencies = [
+ "clap",
+ "regex",
+ "scraper",
+ "serde",
+ "serde_json",
+ "ureq",
+ "url",
+]
 
 [[package]]
 name = "smallvec"

@@ -1,0 +1,69 @@
+<div align="center">
+
+<p><a href="README.md">English</a> · <strong>简体中文</strong> · <a href="https://ornitorank.me?utm_source=github&utm_medium=slimdom_zh">OrnitoRank</a></p>
+
+# slimdom
+
+**仅 3.20 MB 的单文件 Rust CLI & MCP 服务，零无头浏览器将臃肿的电商/SaaS HTML 压缩 90%–97%，输出 AI Agent 可直接使用的商品数据与可点击动作映射。**
+
+[![CI](https://github.com/emirflux/slimdom/actions/workflows/ci.yml/badge.svg)](https://github.com/emirflux/slimdom/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-6d38f5.svg)](LICENSE)
+[![Rust](https://img.shields.io/badge/Rust-3.20%20MB%20binary-orange?logo=rust&logoColor=white)](Cargo.toml)
+[![MCP Server](https://img.shields.io/badge/MCP-2%20Tools%20(stdio)-10B981.svg)](server.json)
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/slimdom-benchmark-dark.svg">
+  <img src="assets/slimdom-benchmark-light.svg" width="880" alt="slimdom HTML Token Reduction Benchmarks">
+</picture>
+
+</div>
+
+---
+
+## 为什么选择 `slimdom`？
+
+- **正文提取器**（`Readability`、`webxtract`）会丢弃按钮、表单、价格和商品列表。
+- **无头浏览器**（`Playwright`、`Chromium`）消耗数百 MB 内存且耗时数秒。
+- **`slimdom`** 在 **~1 ms** 内完成解析并直接输出 AI Agent 最需要的两部分：
+  1. **商品/列表数据（`[PRODUCT]` / `[CATALOG]`）**：名称、品牌、SKU、现价/原价、货币、标准化库存状态、评分、变体与去重商品卡片。
+  2. **可点击动作索引（`[ACTIONS]`）**：自动跳过隐藏元素和导航噪音，保留 `[b1..]` / `[i1..]` / `[a1..]` 并自动补全绝对 URL。
+
+## 快速开始
+
+```bash
+git clone https://github.com/emirflux/slimdom.git
+cd slimdom
+cargo test
+cargo build --release
+
+# 压缩在线列表页
+slimdom parse https://books.toscrape.com/ --stats
+
+# 仅输出商品数据（最省 Token）
+slimdom parse https://books.toscrape.com/ --only commerce
+```
+
+## MCP 配置（Claude Code / Cursor / Codex）
+
+```json
+{
+  "mcpServers": {
+    "slimdom": {
+      "command": "slimdom",
+      "args": ["mcp"]
+    }
+  }
+}
+```
+
+提供两个工具：`diet_html` 与 `diet_url`（完全兼容旧版 `dom-diet`）。
+
+## 关联开源项目
+
+- **[`emirflux/coding-agent-sdk-bench`](https://github.com/emirflux/coding-agent-sdk-bench)**：50 个热门 API/SDK 文档在 Claude Code / Cursor 下的可读性实测
+- **[`emirflux/open-geo-benchmarks`](https://github.com/emirflux/open-geo-benchmarks)**：可复现 GEO 工具基准 + 10,344 全球域名数据
+- **[`emirflux/ornitorank`](https://github.com/emirflux/ornitorank)**：MIT 开源 GEO 修复编译器与 Citation Hijack 引擎
+
+## 许可证
+
+[MIT License](LICENSE)

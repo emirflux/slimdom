@@ -1,4 +1,4 @@
-use dom_diet::{digest_html, format, mcp, DietOptions, SectionFilter};
+use slimdom::{digest_html, format, mcp, DietOptions, SectionFilter};
 use serde_json::Value;
 
 const SAMPLE_HTML: &str = include_str!("../fixtures/sample_ecommerce.html");
@@ -150,8 +150,8 @@ fn supports_section_filtering_and_high_compression() {
 fn mcp_initialize_list_and_call() {
     let init = mcp::handle_message(r#"{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}"#)
         .expect("init response");
-    assert_eq!(init["result"]["serverInfo"]["name"], "dom-diet");
-    assert_eq!(init["result"]["serverInfo"]["version"], "0.3.0");
+    assert_eq!(init["result"]["serverInfo"]["name"], "slimdom");
+    assert_eq!(init["result"]["serverInfo"]["version"], "0.3.1");
 
     let list = mcp::handle_message(r#"{"jsonrpc":"2.0","id":2,"method":"tools/list"}"#)
         .expect("list response");
