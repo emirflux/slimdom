@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 390" width="880" height="390" role="img" aria-label="slimdom terminal demo compressing bloated e-commerce HTML by 97.2% in ~1 ms">
+  <style>
+    .bg { fill: #0d1117; }
+    .bar { fill: #161b22; }
+    .border { fill: none; stroke: #30363d; stroke-width: 1.5; }
+    .mono { font-family: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13.5px; }
+    .title { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; font-size: 12.5px; fill: #8b949e; }
+    .prompt { fill: #3fb950; font-weight: 600; }
+    .cmd { fill: #e6edf3; }
+    .dim { fill: #8b949e; }
+    .sec { fill: #79c0ff; font-weight: 700; }
+    .ok { fill: #3fb950; font-weight: 600; }
+    .num { fill: #d2a8ff; font-weight: 600; }
+    .val { fill: #e6edf3; }
+    .accent { fill: #ffa657; }
+    .badge-bg { fill: #12261e; stroke: #238636; stroke-width: 1; }
+
+    /* Pure CSS 10s loop animation (GitHub README native) */
+    @keyframes typeClip {
+      0% { width: 0; }
+      18% { width: 610px; }
+      92% { width: 610px; }
+      100% { width: 0; }
+    }
+    @keyframes caretMove {
+      0% { opacity: 1; }
+      20% { opacity: 1; }
+      24%, 92% { opacity: 0; }
+      96%, 100% { opacity: 1; }
+    }
+    @keyframes l1 { 0%, 19% { opacity: 0; } 22%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    @keyframes l2 { 0%, 26% { opacity: 0; } 29%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    @keyframes l3 { 0%, 34% { opacity: 0; } 37%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    @keyframes l4 { 0%, 44% { opacity: 0; } 47%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    @keyframes l5 { 0%, 54% { opacity: 0; } 57%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    @keyframes l6 { 0%, 64% { opacity: 0; } 67%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+    @keyframes l7 { 0%, 72% { opacity: 0; } 75%, 90% { opacity: 1; } 96%, 100% { opacity: 0; } }
+
+    .type-rect { animation: typeClip 10s steps(48, end) infinite; }
+    .caret { animation: caretMove 10s linear infinite; }
+    .s1 { animation: l1 10s ease-out infinite; }
+    .s2 { animation: l2 10s ease-out infinite; }
+    .s3 { animation: l3 10s ease-out infinite; }
+    .s4 { animation: l4 10s ease-out infinite; }
+    .s5 { animation: l5 10s ease-out infinite; }
+    .s6 { animation: l6 10s ease-out infinite; }
+    .s7 { animation: l7 10s ease-out infinite; }
+  </style>
+
+  <defs>
+    <clipPath id="cmdClip">
+      <rect class="type-rect" x="48" y="60" width="610" height="28"/>
+    </clipPath>
+    <clipPath id="frameClip">
+      <rect x="0" y="0" width="880" height="390" rx="12"/>
+    </clipPath>
+  </defs>
+
+  <g clip-path="url(#frameClip)">
+    <rect class="bg" width="880" height="390" rx="12"/>
+    <rect class="bar" width="880" height="40"/>
+    <line x1="0" y1="40" x2="880" y2="40" stroke="#30363d" stroke-width="1"/>
+    <circle cx="22" cy="20" r="6" fill="#ff5f56"/>
+    <circle cx="42" cy="20" r="6" fill="#ffbd2e"/>
+    <circle cx="62" cy="20" r="6" fill="#27c93f"/>
+    <text x="440" y="25" text-anchor="middle" class="title">slimdom v0.3.2 — 3.20 MB Rust CLI &amp; MCP · zero browser</text>
+
+    <!-- Command line -->
+    <text x="26" y="79" class="mono prompt">$</text>
+    <g clip-path="url(#cmdClip)">
+      <text x="48" y="79" class="mono cmd">slimdom parse https://books.toscrape.com/ --stats</text>
+    </g>
+    <rect class="caret" x="454" y="65" width="8" height="17" fill="#3fb950"/>
+
+    <!-- Output lines -->
+    <g class="s1">
+      <text x="26" y="114" class="mono sec">[META]</text>
+      <text x="92" y="114" class="mono val">All products | Books to Scrape — 20 items detected</text>
+    </g>
+
+    <g class="s2">
+      <text x="26" y="146" class="mono sec">[CATALOG]</text>
+      <text x="26" y="168" class="mono val">1. A Light in the Attic       </text>
+      <text x="305" y="168" class="mono accent">£51.77</text>
+      <text x="372" y="168" class="mono ok">InStock</text>
+      <text x="448" y="168" class="mono dim">→ catalogue/a-light-in-the-attic_1000</text>
+      <text x="26" y="190" class="mono val">2. Tipping the Velvet         </text>
+      <text x="305" y="190" class="mono accent">£53.74</text>
+      <text x="372" y="190" class="mono ok">InStock</text>
+      <text x="448" y="190" class="mono dim">→ catalogue/tipping-the-velvet_999</text>
+      <text x="26" y="212" class="mono dim">... 18 more deduplicated product cards</text>
+    </g>
+
+    <g class="s3">
+      <text x="26" y="246" class="mono sec">[ACTIONS]</text>
+      <text x="112" y="246" class="mono dim">(mega-menu &amp; hidden DOM stripped, URLs resolved)</text>
+      <text x="26" y="268" class="mono num">[a1]</text>
+      <text x="68" y="268" class="mono val">Next page</text>
+      <text x="210" y="268" class="mono dim">https://books.toscrape.com/catalogue/page-2.html</text>
+    </g>
+
+    <g class="s4">
+      <text x="26" y="290" class="mono num">[a2]</text>
+      <text x="68" y="290" class="mono val">Travel</text>
+      <text x="210" y="290" class="mono dim">https://books.toscrape.com/catalogue/category/books/travel_2/</text>
+    </g>
+
+    <g class="s5">
+      <rect x="24" y="314" width="832" height="48" rx="8" class="badge-bg"/>
+      <text x="42" y="343" class="mono ok">STATS:</text>
+      <text x="106" y="343" class="mono val">51,294 B (~12,819 tok)</text>
+      <text x="308" y="343" class="mono dim">→</text>
+      <text x="330" y="343" class="mono ok">4,150 B (~1,029 tok)</text>
+      <text x="530" y="343" class="mono num">92.0% saved</text>
+      <text x="642" y="343" class="mono dim">|</text>
+      <text x="660" y="343" class="mono accent">0 browser RAM</text>
+    </g>
+
+    <g class="s6">
+      <text x="26" y="378" class="mono dim">Local warm fixture: sample_ecommerce.html → 97.2% saved in 1.23 ms (816 pages/s) · MIT</text>
+    </g>
+    <g class="s7">
+      <text x="854" y="378" text-anchor="end" class="mono ok">● ready</text>
+    </g>
+  </g>
+  <rect class="border" x="0.75" y="0.75" width="878.5" height="388.5" rx="12"/>
+</svg>

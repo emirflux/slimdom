@@ -14,6 +14,8 @@ Zero headless browser · **0.83–1.23 ms/page** (local warm) · Built-in TLS + 
 [![MCP Server](https://img.shields.io/badge/MCP-2%20Tools%20(stdio)-10B981.svg)](server.json)
 [![Token Savings](https://img.shields.io/badge/Token%20Savings-89.5%25--97.2%25-059669.svg)](#measured-benchmarks)
 
+<img src="assets/slimdom-demo-animated.svg" width="880" alt="slimdom terminal demo: 92.0% HTML token reduction in ~1 ms with zero headless browser">
+
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="assets/slimdom-benchmark-dark.svg">
   <img src="assets/slimdom-benchmark-light.svg" width="880" alt="slimdom HTML Token Reduction Benchmarks">
@@ -44,6 +46,40 @@ Measured on `x86_64-pc-windows-gnu`, release build (`opt-level = "z"`, `lto = tr
 | `https://books.toscrape.com/` | Live catalog (20 items) | `51,294 B (~12,819 tok)` | `4,150 B (~1,029 tok)` | **92.0%** | `10.23 ms` (cold parse) |
 | `https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html` | Live product | `9,279 B (~2,319 tok)` | `974 B (~243 tok)` | **89.5%** | `4.66 ms` (cold parse) |
 | `https://news.ycombinator.com/` | Live feed | `32,430 B (~8,107 tok)` | `1,802 B (~451 tok)` | **94.4%** | `8.30 ms` (cold parse) |
+
+### Local Extractor Comparison (`slimdom` vs. Python HTML Extractors)
+
+Measured locally on this machine via `python bench/compare_extractors.py` (exact same HTML fixtures; `tokens = ceil(chars / 4)`):
+
+**Product page (`fixtures/sample_ecommerce.html` — Raw: `47,023 B`, `~11,694 tok`):**
+
+| Extractor | Output | Est. Tokens | Saved | Parse Time (median) | Commerce Fields | Action Map |
+| :--- | ---: | ---: | ---: | ---: | :---: | :---: |
+| **`slimdom v0.3.2`** *(in-process)* | **`1,429 B`** | **`~342`** | **97.1%** | **`1.31 ms`** *(`25.93 ms` CLI)* | **Yes** | **Yes** |
+| `BeautifulSoup4 (lxml)` `.get_text()` | `4,390 B` | `~1,040` | 91.1% | `6.99 ms` | No | No |
+| `lxml.html` `.text_content()` | `39,960 B` | `~9,932` | 15.1% | `1.91 ms` | No | No |
+| `markdownify` | `5,827 B` | `~1,398` | 88.0% | `11.87 ms` | No | No |
+
+**Catalog page, 8 items (`fixtures/sample_catalog.html` — Raw: `24,333 B`, `~6,072 tok`):**
+
+| Extractor | Output | Est. Tokens | Saved | Parse Time (median) | Commerce Fields | Action Map |
+| :--- | ---: | ---: | ---: | ---: | :---: | :---: |
+| **`slimdom v0.3.2`** *(in-process)* | **`1,321 B`** | **`~325`** | **94.6%** | **`1.72 ms`** *(`20.39 ms` CLI)* | **Yes** | **Yes** |
+| `BeautifulSoup4 (lxml)` `.get_text()` | `1,163 B` | `~281` | 95.4% | `6.19 ms` | No | No |
+| `lxml.html` `.text_content()` | `19,735 B` | `~4,924` | 18.9% | `1.98 ms` | No | No |
+| `markdownify` | `1,907 B` | `~467` | 92.3% | `27.87 ms` | No | No |
+
+> *Note:* On `sample_catalog.html`, `BeautifulSoup4` emits slightly fewer bytes only because it strips all URLs, buttons, and structured prices. `slimdom` outputs resolved URLs plus clickable `[b1]` / `[a1]` refs.
+
+### Architecture Comparison vs. Browser & Cloud Extractors
+
+*(Qualitative runtime comparison — `Playwright`, `Crawl4AI`, and `Firecrawl` are **not** run in the local script above because they require headless Chromium or a cloud API key.)*
+
+| Tool | Runtime | JS Execution | Best For |
+| :--- | :--- | :---: | :--- |
+| **`slimdom`** *(MIT)* | Single `3.20 MB` Rust binary (local, `~1 ms` parse) | No | Fast, zero-browser SSR/static commerce HTML, local MCP & token minimization |
+| **`Playwright` / `Crawl4AI`** | Python/Node + headless Chromium | Yes | Client-rendered SPAs, interactive flows, full DOM execution |
+| **`Firecrawl`** | Cloud scraping API / self-hosted stack | Yes | Managed anti-bot, proxy rotation, JS-heavy web crawling at scale |
 
 ---
 
