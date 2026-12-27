@@ -4,9 +4,9 @@
 
 # slimdom
 
-**Single 3.20 MB Rust CLI & MCP server that compresses bloated HTML by 90%–97% into agent-ready commerce data & clickable action maps.**
+**3.20 MB Rust HTML-to-Agent reader & MCP server for Claude Code, Cursor & computer-use agents — cuts web tokens by 89.5%–97.2% in ~1 ms, zero browser.**
 
-Zero headless browser · **0.83–1.23 ms/page** (local warm) · Built-in TLS + HTML5 parser + URL resolver + stdio MCP server.
+Replace slow Playwright/Chromium page dumps with structured commerce data & clickable action maps · **0.83–1.23 ms/page** (local warm) · Built-in TLS + HTML5 parser + URL resolver + stdio MCP server.
 
 [![CI](https://github.com/emirflux/slimdom/actions/workflows/ci.yml/badge.svg)](https://github.com/emirflux/slimdom/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6d38f5.svg)](LICENSE)

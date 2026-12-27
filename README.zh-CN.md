@@ -4,7 +4,7 @@
 
 # slimdom
 
-**仅 3.20 MB 的单文件 Rust CLI & MCP 服务，零无头浏览器将臃肿的电商/SaaS HTML 压缩 90%–97%，输出 AI Agent 可直接使用的商品数据与可点击动作映射。**
+**专为 Claude Code、Cursor 与 Computer-Use / Browser-Use 智能体打造的 3.20 MB Rust 网页读取器 & MCP 服务 — 零无头浏览器，~1 ms 内砍掉 89.5%–97.2% 网页 Token。**
 
 [![CI](https://github.com/emirflux/slimdom/actions/workflows/ci.yml/badge.svg)](https://github.com/emirflux/slimdom/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-6d38f5.svg)](LICENSE)
