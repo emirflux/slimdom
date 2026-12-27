@@ -13,6 +13,7 @@ Zero headless browser · **0.83–1.23 ms/page** (local warm) · Built-in TLS + 
 [![Rust](https://img.shields.io/badge/Rust-3.20%20MB%20binary-orange?logo=rust&logoColor=white)](Cargo.toml)
 [![MCP Server](https://img.shields.io/badge/MCP-2%20Tools%20(stdio)-10B981.svg)](server.json)
 [![Token Savings](https://img.shields.io/badge/Token%20Savings-89.5%25--97.2%25-059669.svg)](#measured-benchmarks)
+[![Listed on mcpservers.org](https://mcpservers.org/badge.svg)](https://mcpservers.org/servers/emirflux/slimdom)
 
 <img src="assets/slimdom-demo-animated.svg" width="880" alt="slimdom terminal demo: 92.0% HTML token reduction in ~1 ms with zero headless browser">
 
